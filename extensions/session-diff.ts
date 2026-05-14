@@ -193,6 +193,34 @@ function padTo(width: number, s: string): string {
 }
 
 // ─── Git ─────────────────────────────────────────────────────────────────────
+// Build a fake "diff" payload explaining that the file has no working-tree
+// changes vs HEAD, and listing the most recent commits touching it. Lines
+// without a leading space/+/-/@/diff prefix are classified by parseDiff as
+// rawHeader rows, which the renderer paints in the muted overlay0 color and
+// excludes from select-mode navigation — exactly the behavior we want here.
+function synthesizeCommittedNotice(repoRoot: string, rel: string): string {
+	const log = spawnSync(
+		"git",
+		["-C", repoRoot, "log", "--oneline", "--no-color", "-n", "10", "--", rel],
+		{ encoding: "utf8" },
+	);
+	const entries = (log.stdout ?? "").split("\n").filter((l) => l.length > 0);
+	const lines: string[] = [
+		`diff --git a/${rel} b/${rel}`,
+		"• No uncommitted changes vs HEAD.",
+		"•",
+	];
+	if (entries.length > 0) {
+		lines.push("• Commits touching this file (newest first):");
+		for (const e of entries) lines.push(`•   ${e}`);
+		lines.push("•");
+		lines.push("• Tip: `git show <sha>` to inspect any commit.");
+	} else {
+		lines.push("• No commits touch this file either — content matches HEAD.");
+	}
+	return lines.join("\n");
+}
+
 function gitDiff(repoRoot: string | null, abs: string): string {
 	const UFLAG = "--unified=999999";
 	if (!repoRoot) {
@@ -213,7 +241,13 @@ function gitDiff(repoRoot: string | null, abs: string): string {
 			["-C", repoRoot, "diff", "HEAD", "--no-color", UFLAG, "--", rel],
 			{ encoding: "utf8" },
 		);
-		return r.stdout ?? "";
+		const raw = r.stdout ?? "";
+		if (raw.trim()) return raw;
+		// No uncommitted changes vs HEAD — most often this means the edits got
+		// committed during the session. Surface the recent history of this file
+		// instead of a blank pane so the user understands *why* there is nothing
+		// to redline.
+		return synthesizeCommittedNotice(repoRoot, rel);
 	}
 	if (!existsSync(abs)) return "";
 	const r = spawnSync(
