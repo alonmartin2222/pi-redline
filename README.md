@@ -60,7 +60,7 @@ pi install npm:pi-redline
 
 `S` builds a markdown prompt and sends it via `pi.sendUserMessage()`. It groups annotations by kind:
 
-```markdown
+~~~markdown
 I'm reviewing the changes you made in this session...
 
 ## Fixes requested
@@ -76,7 +76,7 @@ I'm reviewing the changes you made in this session...
 ## Explanations requested
 ### src/util.py
 **L12** — what does this regex actually match?
-```
+~~~
 
 The agent picks it up as your next user turn.
 
