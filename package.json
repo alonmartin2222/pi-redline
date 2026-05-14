@@ -1,0 +1,48 @@
+{
+  "name": "pi-redline",
+  "version": "0.1.0",
+  "description": "Redline pi sessions: an overlay TUI showing every file changed in the current pi session with syntax-highlighted diffs, per-line selection, fix/explain annotations, and a one-key submit-as-prompt flow.",
+  "author": "Alon Martin",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": false
+    }
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/session-diff.ts"
+    ]
+  },
+  "files": [
+    "extensions/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "diff",
+    "annotations",
+    "code-review",
+    "redline",
+    "session",
+    "tui",
+    "productivity"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alonmartin2222/pi-redline.git"
+  },
+  "homepage": "https://github.com/alonmartin2222/pi-redline#readme",
+  "bugs": {
+    "url": "https://github.com/alonmartin2222/pi-redline/issues"
+  }
+}
