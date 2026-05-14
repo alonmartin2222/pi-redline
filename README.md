@@ -2,22 +2,7 @@
 
 > Redline your pi sessions. An overlay TUI for [pi](https://github.com/badlogic/pi-mono) that shows every file the agent changed in the current session, with syntax-highlighted full-file diffs, line numbers, per-line selection, fix/explain annotations, and a one-key flow to send the marked-up review back to the session as a prompt.
 
-```
-/session-diff   ── overlay opens over your live pi session ──
-
-╭─ session-diff ─────────────────────────────────────────────────────────╮
-│ ★ pi-favorites-commands           │ 1│★ /code  /jira  /session-diff …│
-│  main                             │ 2│★ /jira    ……                 │
-│  ~/git/pi-extensions/pi-favorites │ 3│★ /session-diff               │
-│   ✎2  README.md                   ├──┴──────────────────────────────│
-│   ✎0  extensions/slash-favorites…│  ▌  42  43 │ + const star = …    │
-│ ─                                 │      44  44 │   description: c.d…│
-│ kms-cross-account                 │      45  45 │ };                  │
-│  feat/IN-2170                     │  ▌SELECT   ↑↓ extend · a fix · …│
-│  ~/git/…/kms-cross-account        │                                  │
-│   ✎1  src/handler.py              │                                  │
-╰─ ↑↓ navigate · → focus diff · q close ──────────────────────────────╯
-```
+![overview](https://raw.githubusercontent.com/alonmartin2222/pi-redline/main/assets/01-overview.png)
 
 ## Why
 
@@ -94,6 +79,39 @@ I'm reviewing the changes you made in this session...
 ```
 
 The agent picks it up as your next user turn.
+
+## Walkthrough
+
+### 1. Mark a line range as a fix
+
+Press `v` in the diff to enter SELECT mode, `space` to drop an anchor, `↑↓` to extend, then `a` to attach a note. The yellow `fix` badge means “I want the agent to change something here”.
+
+![annotate as fix](https://raw.githubusercontent.com/alonmartin2222/pi-redline/main/assets/02-annotate-fix.png)
+
+### 2. Review every annotation across every file
+
+`A` opens the review pane. Each row shows the kind badge, file, line range, and note. `⏎` jumps to the line, `d` deletes, `S` submits.
+
+![review pane](https://raw.githubusercontent.com/alonmartin2222/pi-redline/main/assets/03-review.png)
+
+### 3. Submit — the agent receives the review and acts on it
+
+`S` closes the overlay and sends a single markdown prompt back to the session. The fix turns into a real edit the agent applies immediately.
+
+![submitted fix](https://raw.githubusercontent.com/alonmartin2222/pi-redline/main/assets/04-submitted-fix.png)
+
+### 4. Or ask the agent to *explain* a region instead
+
+In SELECT mode press `x` instead of `a`. The note is optional — leave it blank and the agent is asked to explain the snippet on its own terms. The badge turns sapphire.
+
+![annotate as explain](https://raw.githubusercontent.com/alonmartin2222/pi-redline/main/assets/05-annotate-explain.png)
+
+### 5. The agent walks the code for you
+
+Explain annotations submit as a separate section of the prompt with an explicit “do not modify” instruction, so the agent narrates the code without touching it.
+
+![submitted explain](https://raw.githubusercontent.com/alonmartin2222/pi-redline/main/assets/06-submitted-explain.png)
+
 
 ## How it works
 
